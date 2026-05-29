@@ -330,6 +330,7 @@ class InferenceServer(ABC):
             env = filter_env_vars(os.environ)
 
         env['WORKER_ID'] = str(self._model_instance.name)
+        env['NODE_ID'] = str(self._worker.name)
 
         if self._model.env:
             env.update(self._model.env)
