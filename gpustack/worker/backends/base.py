@@ -329,6 +329,8 @@ class InferenceServer(ABC):
         if not runtime_envs.GPUSTACK_RUNTIME_DEPLOY_MIRRORED_DEPLOYMENT:
             env = filter_env_vars(os.environ)
 
+        env['WORKER_ID'] = str(self._model_instance.name)
+
         if self._model.env:
             env.update(self._model.env)
 
